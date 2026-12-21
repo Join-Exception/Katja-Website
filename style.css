@@ -46,6 +46,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .main-nav a { color: var(--ink); text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
 .main-nav a:hover, .main-nav a[aria-current="page"] { border-bottom-color: var(--accent); }
 .menu-toggle { display: none; }
+.menu-toggle span {
+  display: block;
+  width: 1.4rem;
+  height: 2px;
+  background: currentColor;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-6px) rotate(-45deg); }
 
 /* Hero */
 .hero { position: relative; min-height: 320px; background: var(--accent-soft); }
@@ -59,7 +69,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .hero-text p { margin: 0; font-size: 1.15rem; color: var(--muted); }
 
 /*   */
-.intro { display: grid; grid-template-columns: 500px 1fr; gap: 2.5rem; align-items: start; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 32%); gap: 2.5rem; align-items: start; }
+.intro > .portrait { grid-column: 2; grid-row: 1; }
+.intro > div { grid-column: 1; grid-row: 1; }
 .portrait img { border-radius: 4px; width: 100%; }
 h2 { font-family: Georgia, serif; font-size: 1.6rem; margin-top: 0; }
 h3 { font-size: 1.2rem; margin-top: 2rem; }
@@ -77,9 +89,6 @@ h3 { font-size: 1.2rem; margin-top: 2rem; }
 /* Footer */
 .site-footer { text-align: center; padding: 2rem 1rem 5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
 .site-footer a { color: var(--muted); }
-
-/* Mobile bar */
-.mobile-bar { display: none; }
 
 /* Cookie banner */
 .cookie-banner {
@@ -101,20 +110,25 @@ h3 { font-size: 1.2rem; margin-top: 2rem; }
 /* Responsive */
 @media (max-width: 760px) {
   .intro, .columns { grid-template-columns: 1fr; }
+  .intro > .portrait, .intro > div { grid-column: auto; grid-row: auto; }
   .portrait { max-width: 240px; }
-  .menu-toggle { display: inline-block; }
+  .menu-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+  }
   .main-nav {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; gap: 0; background: #fff; border-bottom: 1px solid var(--line);
   }
   .main-nav.open { display: flex; }
   .main-nav a { padding: .9rem 1.25rem; border-bottom: 1px solid var(--line); }
-  .mobile-bar {
-    display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
-    background: var(--accent);
-  }
-  .mobile-bar a { flex: 1; text-align: center; padding: .8rem; color: #fff; text-decoration: none; }
-  .cookie-banner { bottom: 4rem; }
+  .site-footer { padding-bottom: 2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
