@@ -15,7 +15,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font-family: "Segoe UI", system-ui, sans-serif;
+  font-family: "Open Sans", sans-serif;
   line-height: 1.65;
   color: var(--ink);
   background: var(--bg);
@@ -28,6 +28,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .container { max-width: var(--max); margin: 0 auto; padding: 2.5rem 1.25rem; }
 
 .container2 { max-width: var(--max2); margin: 0 auto; padding: 2.5rem 1.25rem; }
+.legal-content { max-width: 850px; }
 
 /* Header */
 .site-header {
@@ -41,7 +42,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   top: 0;
   z-index: 10;
 }
-.brand { font-family: Georgia, serif; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+.brand { font-family: "Open Sans", sans-serif; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
 .main-nav { display: flex; gap: 1.5rem; }
 .main-nav a { color: var(--ink); text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
 .main-nav a:hover, .main-nav a[aria-current="page"] { border-bottom-color: var(--accent); }
@@ -162,4 +163,5 @@ h3 { font-size: 1.2rem; margin-top: 2rem; }
   display: grid; place-items: center; min-height: 260px; padding: 1rem;
   background: var(--accent-soft); color: var(--muted); text-align: center; border-radius: 4px;
 }
+.map-placeholder iframe { width: 100%; max-width: 600px; }
 address { font-style: normal; margin-bottom: 1rem; }

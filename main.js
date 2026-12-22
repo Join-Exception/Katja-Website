@@ -17,12 +17,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const banner = document.getElementById('cookie-banner');
   const KEY = 'cookie-choice';
   let saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
   if (!saved) banner.hidden = false;
+
+  const mapFrame = document.getElementById('google-map');
+  const loadMap = (enabled) => {
+    if (!enabled || !mapFrame) return;
+    mapFrame.src = mapFrame.dataset.src;
+    mapFrame.hidden = false;
+    document.getElementById('map-consent').hidden = true;
+  };
+  loadMap(saved?.thirdParty);
 
   const store = (value) => {
     try { localStorage.setItem(KEY, JSON.stringify(value)); } catch (e) {}
     banner.hidden = true;
+    loadMap(value.thirdParty);
   };
 
   document.getElementById('cookie-accept').addEventListener('click', () =>
